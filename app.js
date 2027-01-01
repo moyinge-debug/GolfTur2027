@@ -1,4 +1,4 @@
-const STORAGE_KEY = "arabellaGolf2027_v1";
+const STORAGE_KEY = "mallorcaOpen2027_players_v1";
 
 const tournamentRounds = [
   { id:"r1", no:1, date:"Onsdag 7. april", time:"18:01", course:"Son Muntaner", holes:9, format:"2-mann lagkamp", confirmed:true },
@@ -23,12 +23,20 @@ const programMeals = [
   { day:5, date:"Søndag 11. april", time:"Før avreise", title:"Frokost og tidlig brunsj", note:"Frokost og tidlig lunsj/brunsj før transport til flyplassen." }
 ];
 
-const seededPlayers = Array.from({ length:12 }, (_, i) => ({
-  id:`p${i+1}`,
-  name:`Spiller ${i+1}`,
-  hcp:18,
-  team:i % 2 === 0 ? "eu" : "us"
-}));
+const seededPlayers = [
+  { id:"p1", name:"Atle", hcp:13.8, team:"eu" },
+  { id:"p2", name:"Henrik P", hcp:7.3, team:"eu" },
+  { id:"p3", name:"Inge", hcp:5.7, team:"us" },
+  { id:"p4", name:"Jon Sverre", hcp:16.8, team:"eu" },
+  { id:"p5", name:"Kristian", hcp:10.9, team:"us" },
+  { id:"p6", name:"Lars", hcp:21.7, team:"eu" },
+  { id:"p7", name:"Mads O", hcp:25.9, team:"us" },
+  { id:"p8", name:"Mathias", hcp:10.6, team:"eu" },
+  { id:"p9", name:"Morgan", hcp:15.6, team:"us" },
+  { id:"p10", name:"Morten", hcp:20.5, team:"eu" },
+  { id:"p11", name:"Nikko", hcp:12.6, team:"us" },
+  { id:"p12", name:"Ørjan", hcp:20.0, team:"us" }
+];
 
 function freshState() {
   return {
