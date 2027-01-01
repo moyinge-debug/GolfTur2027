@@ -1,4 +1,4 @@
-const CACHE_NAME = "arabella-mallorca-2027-v1";
+const CACHE_NAME = "arabella-ryder-cup-2027-v2";
 const APP_FILES = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {

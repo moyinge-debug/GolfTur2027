@@ -3,74 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#153d32">
-  <meta name="description" content="Program, score og praktisk info for Arabella Golf Mallorca 2027.">
+  <meta name="theme-color" content="#071f33">
+  <meta name="description" content="Arabella Golf Ryder Cup Mallorca 2027">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>Arabella Golf · Mallorca 2027</title>
+  <title>Arabella Ryder Cup 2027</title>
   <style>
-    :root{color-scheme:light;--green:#153d32;--green-2:#27634e;--mint:#e8f1eb;--paper:#f6f5f0;--gold:#e5b95c;--ink:#17231e;--muted:#6d7972;--line:#dce4de;--white:#fff;--red:#a9473c;--shadow:0 12px 30px #17372b0c}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
-    .top{background:var(--green);color:white;padding:18px max(18px,calc((100vw - 1060px)/2)) 0;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102d2480}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--gold);color:var(--green);font-weight:950;font-size:21px}.brand h1{font-size:18px;margin:0;letter-spacing:-.3px}.brand p{margin:1px 0 0;color:#cee0d5;font-size:12px}.tabs{display:flex;gap:7px;overflow-x:auto;margin:17px auto 0;max-width:1060px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:0;background:transparent;color:#c5d6cd;padding:11px 15px 12px;border-radius:12px 12px 0 0;font-weight:800;white-space:nowrap}.tab.active{background:var(--paper);color:var(--green)}
-    main{max-width:1060px;margin:0 auto;padding:22px 18px 90px}.page{display:none}.page.active{display:block}.page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 17px}.page-title h2{margin:0;font-size:27px;letter-spacing:-.7px}.page-title p{margin:3px 0 0;color:var(--muted)}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}.hero{background:linear-gradient(120deg,#1d5945,#10352b);color:white;padding:24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff24;border-radius:50%;right:-50px;top:-105px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 45px #ffffff08}.hero h2{font-size:28px;line-height:1.15;margin:0 0 8px;max-width:560px}.hero p{color:#d5e5db;margin:0;max-width:600px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:19px;max-width:590px}.stat{background:#ffffff12;border:1px solid #ffffff1a;border-radius:13px;padding:10px 12px}.stat strong{display:block;font-size:19px}.stat span{font-size:11px;color:#d4e4db}
-    .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar select{width:auto;min-width:145px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field label,.field-label{display:block;margin:10px 0 5px;font-weight:750;font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #cbd7cf;border-radius:10px;background:white;padding:10px 11px;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #27634e28;border-color:var(--green-2)}input[type=checkbox]{width:17px;height:17px;accent-color:var(--green-2);vertical-align:middle}
-    .btn{border:0;border-radius:10px;background:var(--green-2);color:white;padding:10px 14px;font-weight:800}.btn:hover{filter:brightness(.95)}.btn.gold{background:var(--gold);color:#322608}.btn.light{background:var(--mint);color:var(--green)}.btn.ghost{background:transparent;color:var(--green-2);border:1px solid var(--line)}.btn.danger{background:#faeae7;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;background:var(--mint);color:var(--green-2);padding:4px 9px;font-weight:800;font-size:11px;white-space:nowrap}.badge.pending{background:#fff1d2;color:#77530d}.badge.neutral{background:#edf0ee;color:#4f5c55}.muted{color:var(--muted);font-size:13px}.eyebrow{color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.status{border:0;padding:0;background:none;color:inherit;font-weight:inherit}
-    .timeline{position:relative;padding-left:17px}.timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}.event{position:relative;margin:0 0 10px;padding:13px 15px;background:white;border:1px solid var(--line);border-radius:14px}.event:before{content:"";position:absolute;left:-17px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--green-2);border:2px solid var(--paper)}.event.flight:before{background:var(--gold)}.event.meal:before{background:#cc8254}.event-time{font-weight:900;color:var(--green);font-size:13px;min-width:54px}.event h3{margin:0;font-size:15px}.event p{margin:4px 0 0;color:var(--muted);font-size:12px}.event-main{flex:1;min-width:180px}.event-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .round{border-left:4px solid var(--green-2)}.round.unconfirmed{border-left-color:var(--gold)}.round h3{margin:3px 0;font-size:17px}.round-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.round-info{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}.round-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.score-table{border-collapse:collapse;min-width:790px;width:100%;font-size:13px}.score-table th,.score-table td{padding:7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.score-table th{background:#edf3ef;color:var(--green);font-size:11px}.score-table td:first-child,.score-table th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1;min-width:135px}.score-table th:first-child{background:#edf3ef}.score-table input{min-width:46px;width:52px;padding:7px 4px;text-align:center}.score-table .total{font-weight:900;background:#f5f8f6}.score-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.score-head h3{margin:0}.score-status{font-size:12px;color:var(--muted)}
-    .rank{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}.rank:last-child{border-bottom:0}.rank-no{width:28px;height:28px;border-radius:50%;background:#eef2ef;display:grid;place-items:center;font-weight:900}.rank:first-child .rank-no{background:var(--gold)}.rank small{color:var(--muted)}.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}.section-title{margin:21px 0 10px;font-size:16px}
-    .match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.match{padding:12px;border:1px solid var(--line);border-radius:12px}.match h4{margin:0 0 8px}.match select{margin-top:5px}.match-final{border-color:#e9cf8c;background:#fffcf5}.notice{padding:11px 13px;background:#fff5da;border:1px solid #f0dda7;border-radius:12px;color:#604c20;font-size:12px}
-    .meal{border-left:4px solid #cc8254}.checklist{display:grid;gap:9px}.checkline{display:flex;align-items:flex-start;gap:8px}.expense{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.expense:last-child{border-bottom:0}.player-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 36px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.player-row:last-child{border-bottom:0}.player-row input{padding:8px}.player-row .player-name{min-width:0}.footnote{font-size:11px;color:var(--muted);margin:8px 0 0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;background:#142b22;color:white;padding:10px 15px;border-radius:11px;z-index:10;box-shadow:var(--shadow)}.toast.show{transform:translate(-50%,0);opacity:1}.offline{position:fixed;right:12px;bottom:12px;background:#e8f1eb;color:var(--green);border-radius:20px;padding:6px 10px;font-size:11px;font-weight:800;z-index:4}
-    @media(max-width:680px){.top{padding:14px 14px 0}.tabs{margin-top:12px}main{padding:17px 12px 80px}.page-title h2{font-size:23px}.hero{padding:19px}.hero h2{font-size:25px}.grid,.round-grid,.match-grid{grid-template-columns:1fr}.card{padding:15px;border-radius:15px}.round-top{display:block}.round-top>.badge{margin-top:8px}.stats{gap:7px}.stat{padding:8px}.stat strong{font-size:17px}.event{padding:11px}.event-meta{align-items:flex-start}}
+    :root {
+      --navy:#071f33;
+      --blue:#153f67;
+      --red:#b92938;
+      --cream:#f5f1e6;
+      --white:#fff;
+      --ink:#17212b;
+      --muted:#697783;
+      --line:#dde3e7;
+      --green:#b8c8b6;
+      --shadow:0 14px 34px rgba(7,31,51,.10);
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    .topbar { position:sticky; top:0; z-index:10; background:var(--navy); color:white; box-shadow:0 8px 24px rgba(7,31,51,.18); }
+    .brand-row { max-width:1060px; margin:auto; min-height:76px; padding:12px 18px 10px; display:flex; align-items:center; gap:12px; }
+    .crest { width:52px; height:52px; display:grid; place-items:center; border:2px solid #fff; border-radius:50%; background:linear-gradient(135deg,var(--blue) 0 48%,var(--red) 48%); font-weight:950; letter-spacing:-2px; box-shadow:inset 0 0 0 4px rgba(255,255,255,.12); }
+    .brand-row h1 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:20px; letter-spacing:.02em; }
+    .brand-row p { margin:2px 0 0; color:#cbd7e2; font-size:12px; }
+    .tabs { max-width:1060px; margin:auto; display:flex; padding:0 18px; }
+    .tab { flex:0 0 auto; border:0; border-bottom:4px solid transparent; background:transparent; color:#cbd7e2; padding:11px 15px 9px; font-weight:800; }
+    .tab.active { color:white; border-bottom-color:white; }
+    main { max-width:1060px; margin:auto; padding:20px 18px 90px; }
+    .page { display:none; }
+    .page.active { display:block; }
+    .page-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:4px 0 16px; }
+    .page-head h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:30px; }
+    .page-head p { margin:3px 0 0; color:var(--muted); }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); }
+    .hero { position:relative; overflow:hidden; min-height:220px; background:linear-gradient(115deg,var(--navy) 0 68%,var(--red) 68%); color:white; margin-bottom:16px; border:0; }
+    .hero:before { content:""; position:absolute; right:-58px; top:-78px; width:270px; height:270px; border:1px solid rgba(255,255,255,.24); border-radius:50%; box-shadow:0 0 0 28px rgba(255,255,255,.05),0 0 0 56px rgba(255,255,255,.04); }
+    .hero-inner { position:relative; z-index:1; max-width:620px; }
+    .eyebrow { color:var(--muted); font-size:11px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
+    .hero .eyebrow { color:#d8e4ed; }
+    .hero h2 { margin:7px 0 8px; max-width:560px; font-family:Georgia,"Times New Roman",serif; font-size:36px; line-height:1.05; }
+    .hero p { margin:0; color:#dce7ef; }
+    .scoreboard { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; margin-top:24px; max-width:520px; }
+    .team-score { display:flex; align-items:center; gap:10px; }
+    .team-score.us { justify-content:flex-end; }
+    .score-name { font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; }
+    .score-number { min-width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:white; font-size:22px; font-weight:950; }
+    .score-number.eu { background:var(--blue); }
+    .score-number.us-score { background:var(--red); }
+    .score-vs { color:#cbd7e2; font-family:Georgia,"Times New Roman",serif; }
+    .section-title { margin:22px 0 10px; font-family:Georgia,"Times New Roman",serif; font-size:21px; }
+    .round-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .round-card { position:relative; display:flex; gap:14px; align-items:flex-start; border-left:5px solid var(--blue); }
+    .round-card:nth-child(even) { border-left-color:var(--red); }
+    .round-no { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:white; font-weight:950; }
+    .round-card h3 { margin:1px 0 4px; font-size:16px; }
+    .round-card p { margin:2px 0; color:var(--muted); font-size:13px; }
+    .badge { display:inline-flex; align-items:center; border-radius:99px; padding:4px 9px; background:#edf3f7; color:var(--blue); font-size:11px; font-weight:900; }
+    .badge.confirmed { background:#e8f1e9; color:#42684a; }
+    .badge.optional { background:#fff0c8; color:#745817; }
+    .social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .social-card { padding:14px; border:1px dashed #c9b982; background:#fffdf7; border-radius:14px; }
+    .social-card h3 { margin:5px 0 3px; font-size:15px; }
+    .social-card p { margin:0; color:var(--muted); font-size:12px; }
+    .team-roster-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .roster-card { overflow:hidden; padding:0; }
+    .roster-head { padding:14px 16px; color:white; display:flex; justify-content:space-between; align-items:center; }
+    .roster-head.eu { background:var(--blue); }
+    .roster-head.us { background:var(--red); }
+    .roster-head h3 { margin:0; font-family:Georgia,"Times New Roman",serif; }
+    .roster-head span { font-size:12px; opacity:.85; }
+    .player-row { display:grid; grid-template-columns:34px minmax(0,1fr) 72px 118px; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px solid var(--line); }
+    .player-row:last-child { border-bottom:0; }
+    .player-no { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:var(--cream); font-weight:900; font-size:12px; }
+    input,select { width:100%; border:1px solid #cbd4da; border-radius:9px; background:white; color:var(--ink); padding:9px 10px; }
+    input:focus,select:focus { outline:3px solid rgba(21,63,103,.12); border-color:var(--blue); }
+    .player-row select { padding:8px; }
+    .hcp-label { color:var(--muted); font-size:11px; }
+    .match-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .match-card { padding:15px; border-top:5px solid var(--blue); }
+    .match-card:nth-child(odd) { border-top-color:var(--red); }
+    .match-card h3 { margin:0 0 5px; font-size:16px; }
+    .match-card p { margin:0 0 12px; color:var(--muted); font-size:12px; }
+    .point-row { display:grid; grid-template-columns:1fr 56px 56px; gap:8px; align-items:center; }
+    .point-row input { text-align:center; }
+    .team-summary { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; }
+    .summary-team { border-radius:14px; padding:14px; color:white; }
+    .summary-team.eu { background:var(--blue); }
+    .summary-team.us { background:var(--red); text-align:right; }
+    .summary-team strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:30px; }
+    .summary-team span { font-size:12px; opacity:.85; }
+    .summary-vs { font-family:Georgia,"Times New Roman",serif; font-weight:900; }
+    .btn { border:0; border-radius:9px; background:var(--navy); color:white; padding:9px 12px; font-weight:800; }
+    .footnote { color:var(--muted); font-size:11px; margin:9px 0 0; }
+    .toast { position:fixed; left:50%; bottom:20px; z-index:20; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:var(--navy); color:white; border-radius:10px; padding:10px 14px; transition:.2s; }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    @media(max-width:680px) {
+      .brand-row { min-height:68px; padding:10px 12px 8px; }
+      .crest { width:46px; height:46px; }
+      .brand-row h1 { font-size:16px; }
+      .tabs { padding:0 6px; }
+      .tab { flex:1; text-align:center; padding-left:5px; padding-right:5px; }
+      main { padding:14px 12px 80px; }
+      .page-head h2 { font-size:24px; }
+      .hero { min-height:205px; padding:18px; }
+      .hero h2 { font-size:29px; }
+      .round-grid,.team-roster-grid,.match-grid,.social-grid { grid-template-columns:1fr; }
+      .player-row { grid-template-columns:28px minmax(0,1fr) 62px 108px; padding:8px; }
+      .card { padding:15px; }
+      .scoreboard { gap:8px; }
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <div class="brandmark" aria-hidden="true">A</div>
-      <div><h1>Arabella Golf · Mallorca 2027</h1><p>7.–11. april · 12 spillere</p></div>
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="crest" aria-hidden="true">RC</div>
+      <div><h1>Arabella Ryder Cup</h1><p>7.–11. april 2027 · Mallorca</p></div>
     </div>
     <nav class="tabs" aria-label="Hovedmeny">
-      <button class="tab active" data-page="program">Program</button>
-      <button class="tab" data-page="scoring">Scoring</button>
-      <button class="tab" data-page="travel">Mat &amp; reise</button>
+      <button class="tab active" data-page="forside">Forside</button>
+      <button class="tab" data-page="spillere">Spillere</button>
+      <button class="tab" data-page="lag">Lag</button>
     </nav>
   </header>
   <main>
-    <section id="program" class="page active">
-      <div class="card hero">
-        <div class="eyebrow" style="color:#d1e4d8">Mallorca · golfreise 2027</div>
-        <h2>Fem dager. Tre baner. Én pokal.</h2>
-        <p>Reiseplan, tee-times og scoring samlet for gjengen på Arabella Golf Mallorca.</p>
-        <div class="stats"><div class="stat"><strong>12</strong><span>golfere</span></div><div class="stat"><strong>8</strong><span>runder</span></div><div class="stat"><strong>3</strong><span>baner</span></div></div>
-      </div>
-      <div class="page-title"><div><h2>Program</h2><p>Fly, golf og måltider i én dagsoversikt.</p></div></div>
-      <div class="toolbar"><label for="day-filter" class="field-label" style="margin:0">Vis dag</label><select id="day-filter"><option value="all">Alle dager</option><option value="1">Onsdag 7. april</option><option value="2">Torsdag 8. april</option><option value="3">Fredag 9. april</option><option value="4">Lørdag 10. april</option><option value="5">Søndag 11. april</option></select><span id="program-count" class="muted"></span></div>
-      <div id="program-list"></div>
-    </section>
-    <section id="scoring" class="page">
-      <div class="page-title"><div><h2>Scoring</h2><p>Før hull for hull – resultater lagres på denne enheten.</p></div></div>
-      <div class="notice">Netto beregnes med spillerens spillehandicap. Inntil banenes offisielle slagindekser er lagt inn, brukes hullrekkefølgen som midlertidig SI (1–18). Bytt ut med scorekortets SI før endelige resultater.</div>
-      <div class="toolbar" style="margin-top:13px"><label for="round-select" class="field-label" style="margin:0">Velg runde</label><select id="round-select"></select><span id="round-confirmation"></span></div>
-      <div id="score-content"></div>
-      <div id="leaderboard-content"></div>
-      <div id="matchplay-content"></div>
-    </section>
-    <section id="travel" class="page">
-      <div class="page-title"><div><h2>Mat &amp; reise</h2><p>Bestillinger, flydetaljer og delte kostnader.</p></div></div>
-      <div class="grid">
-        <div class="card"><div class="row between"><h3 style="margin:0">Reiseoversikt</h3><span class="badge">12 reisende</span></div><div id="flight-list"></div></div>
-        <div class="card"><div class="row between"><h3 style="margin:0">Flykostnader</h3><span class="badge neutral">NOK · per person</span></div><div id="expense-list" style="margin-top:9px"></div><p class="footnote">Beløpene er lagt inn som oppgitt. Juster fordelingen hvis kostnaden gjelder hele gruppen, ikke hver spiller.</p></div>
-      </div>
-      <h3 class="section-title">Matplan &amp; bordbestilling</h3><div id="meal-list" class="grid"></div>
-      <div class="grid">
-        <div class="card"><div class="row between"><h3 style="margin:0">Spillere &amp; HCP</h3><span id="player-count" class="badge"></span></div><div id="players-list" style="margin-top:8px"></div><p class="footnote">Endringer lagres automatisk på denne enheten.</p></div>
-        <div class="card"><h3 style="margin:0 0 9px">Data &amp; offline</h3><p class="muted" style="margin-top:0">Appen kan brukes uten dekning etter at den er lastet inn. Poeng og bookingstatus synkroniseres ikke automatisk mellom telefoner.</p><div class="row"><button id="export-data" class="btn light">Eksporter sikkerhetskopi</button><label class="btn ghost" for="import-file" style="margin:0;cursor:pointer">Importer sikkerhetskopi</label><input id="import-file" type="file" accept="application/json" hidden></div></div>
-      </div>
-    </section>
+    <section id="forside" class="page active"></section>
+    <section id="spillere" class="page"></section>
+    <section id="lag" class="page"></section>
   </main>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div><div id="offline-state" class="offline">Klar</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js" defer></script>
 </body>
 </html>

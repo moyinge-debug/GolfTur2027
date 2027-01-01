@@ -1,7 +1,10 @@
-# Arabella Golf Mallorca 2027
+# Arabella Ryder Cup 2027
 
-Mobilvennlig PWA for golfreisen 7.–11. april 2027. Appen er laget uten eksterne
-avhengigheter og lagrer spiller-, score- og bookingdata lokalt i nettleseren.
+Mobilvennlig PWA for golfturneringen 7.–11. april 2027. Appen har tre sider:
+Forside, Spillere og Lag, og følger et Ryder Cup-inspirert rødt, blått og marineblått design.
+
+Turneringen består av to lag med seks spillere på hvert lag og fem bekreftede
+turneringsrunder. Øvrige runder vises som valgfrie eller sosiale runder.
 
 ## Kjør lokalt
 
@@ -17,13 +20,8 @@ offline senere.
 
 ## Funksjoner
 
-- Program med dagsfilter, flytider, tee-times og bookingstatus.
-- Hull-for-hull-føring, nettoresultater, lagvis Best Ball/Scramble/Irish Rumble
-  og manuelt redigerbart Match Play-bracket.
-- Matplan med bookingstatus, depositum, bord-for-12-sjekkliste og hentetid for
-  taxi/minibuss.
-- Spillere og spillehandicap, flykostnader og JSON-sikkerhetskopi.
+- Forsiden viser lagresultat, alle fem bekreftede turneringsrunder og valgfrie/sosiale runder.
+- Spillersiden lar dere navngi de tolv spillerne, sette spillehandicap og fordele dem på Team Europa og Team USA.
+- Lagsiden lar dere føre poeng for hver turneringsrunde og viser den samlede stillingen.
 
-Scorekortets offisielle slagindekser er ikke oppgitt. Inntil de legges inn,
-fordeles handicap midlertidig etter hullnummer. Lokal lagring synkroniseres ikke
-automatisk mellom ulike telefoner.
+Data lagres lokalt i nettleseren og synkroniseres ikke automatisk mellom telefoner.
