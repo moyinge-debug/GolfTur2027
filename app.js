@@ -113,7 +113,29 @@ function teamTotals() {
 
 function renderFront() {
   const totals = teamTotals();
+  const nextItem = programItems()[0];
+  const dayLabels = ["","Onsdag 7. april","Torsdag 8. april","Fredag 9. april","Lørdag 10. april","Søndag 11. april"];
   $("#forside").innerHTML = `
+    <div class="front-overview">
+      <article class="card overview-card">
+        <div class="eyebrow">Neste på programmet</div>
+        <div class="overview-next">
+          <div class="overview-time">${esc(nextItem.time)}</div>
+          <div>
+            <h2>${esc(nextItem.title)}</h2>
+            <p>${dayLabels[nextItem.day]} · ${esc(nextItem.note)}</p>
+          </div>
+        </div>
+      </article>
+      <article class="card overview-card">
+        <div class="eyebrow">Sammenlagtstilling</div>
+        <div class="overview-standing">
+          <div><strong>${totals.eu}</strong><span>Lag Svart</span></div>
+          <div class="versus">VS</div>
+          <div><strong>${totals.us}</strong><span>Lag Gull</span></div>
+        </div>
+      </article>
+    </div>
     <div class="card hero">
       <div class="hero-inner">
         <div class="eyebrow">Mallorca Open 2027 · Mallorca</div>
