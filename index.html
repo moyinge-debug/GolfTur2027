@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071f33">
+  <meta name="theme-color" content="#102d63">
   <meta name="description" content="Mallorca Open 2027">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./Gemini_Generated_Image_aac5625615bc406a.jpeg" type="image/jpeg">
   <title>Mallorca Open 2027</title>
   <style>
     :root {
-      --navy:#071f33;
-      --blue:#153f67;
-      --red:#b92938;
-      --cream:#f5f1e6;
+      --navy:#102d63;
+      --blue:#1b4d91;
+      --gold:#d4b457;
+      --cream:#f7f5ed;
       --white:#fff;
       --ink:#17212b;
-      --muted:#697783;
-      --line:#dde3e7;
-      --green:#b8c8b6;
-      --shadow:0 14px 34px rgba(7,31,51,.10);
+      --muted:#657168;
+      --line:#dddccb;
+      --green:#2f6753;
+      --shadow:0 14px 34px rgba(16,45,99,.10);
     }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -41,7 +41,7 @@
     .page-head h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:30px; }
     .page-head p { margin:3px 0 0; color:var(--muted); }
     .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); }
-    .hero { position:relative; overflow:hidden; min-height:220px; background:linear-gradient(115deg,var(--navy) 0 68%,var(--red) 68%); color:white; margin-bottom:16px; border:0; }
+    .hero { position:relative; overflow:hidden; min-height:220px; background:linear-gradient(115deg,var(--navy) 0 68%,var(--gold) 68%); color:white; margin-bottom:16px; border:0; }
     .hero:before { content:""; position:absolute; right:-58px; top:-78px; width:270px; height:270px; border:1px solid rgba(255,255,255,.24); border-radius:50%; box-shadow:0 0 0 28px rgba(255,255,255,.05),0 0 0 56px rgba(255,255,255,.04); }
     .hero-inner { position:relative; z-index:1; max-width:620px; }
     .eyebrow { color:var(--muted); font-size:11px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
@@ -54,27 +54,27 @@
     .score-name { font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; }
     .score-number { min-width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:white; font-size:22px; font-weight:950; }
     .score-number.eu { background:var(--blue); }
-    .score-number.us-score { background:var(--red); }
+    .score-number.us-score { background:var(--gold); color:var(--navy); }
     .score-vs { color:#cbd7e2; font-family:Georgia,"Times New Roman",serif; }
     .section-title { margin:22px 0 10px; font-family:Georgia,"Times New Roman",serif; font-size:21px; }
     .round-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .round-card { position:relative; display:flex; gap:14px; align-items:flex-start; border-left:5px solid var(--blue); }
-    .round-card:nth-child(even) { border-left-color:var(--red); }
+    .round-card:nth-child(even) { border-left-color:var(--gold); }
     .round-no { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:white; font-weight:950; }
     .round-card h3 { margin:1px 0 4px; font-size:16px; }
     .round-card p { margin:2px 0; color:var(--muted); font-size:13px; }
-    .badge { display:inline-flex; align-items:center; border-radius:99px; padding:4px 9px; background:#edf3f7; color:var(--blue); font-size:11px; font-weight:900; }
-    .badge.confirmed { background:#e8f1e9; color:#42684a; }
-    .badge.optional { background:#fff0c8; color:#745817; }
+    .badge { display:inline-flex; align-items:center; border-radius:99px; padding:4px 9px; background:#edf1e8; color:var(--green); font-size:11px; font-weight:900; }
+    .badge.confirmed { background:#e7efe9; color:var(--green); }
+    .badge.optional { background:#f7ecc5; color:#705819; }
     .social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-    .social-card { padding:14px; border:1px dashed #c9b982; background:#fffdf7; border-radius:14px; }
+    .social-card { padding:14px; border:1px dashed #c7ad5c; background:#fffdf4; border-radius:14px; }
     .social-card h3 { margin:5px 0 3px; font-size:15px; }
     .social-card p { margin:0; color:var(--muted); font-size:12px; }
     .team-roster-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
     .roster-card { overflow:hidden; padding:0; }
     .roster-head { padding:14px 16px; color:white; display:flex; justify-content:space-between; align-items:center; }
     .roster-head.eu { background:var(--blue); }
-    .roster-head.us { background:var(--red); }
+    .roster-head.us { background:var(--gold); color:var(--navy); }
     .roster-head h3 { margin:0; font-family:Georgia,"Times New Roman",serif; }
     .roster-head span { font-size:12px; opacity:.85; }
     .player-row { display:grid; grid-template-columns:34px minmax(0,1fr) 72px 118px; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px solid var(--line); }
@@ -86,7 +86,7 @@
     .hcp-label { color:var(--muted); font-size:11px; }
     .match-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .match-card { padding:15px; border-top:5px solid var(--blue); }
-    .match-card:nth-child(odd) { border-top-color:var(--red); }
+    .match-card:nth-child(odd) { border-top-color:var(--gold); }
     .match-card h3 { margin:0 0 5px; font-size:16px; }
     .match-card p { margin:0 0 12px; color:var(--muted); font-size:12px; }
     .point-row { display:grid; grid-template-columns:1fr 56px 56px; gap:8px; align-items:center; }
@@ -94,7 +94,7 @@
     .team-summary { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; }
     .summary-team { border-radius:14px; padding:14px; color:white; }
     .summary-team.eu { background:var(--blue); }
-    .summary-team.us { background:var(--red); text-align:right; }
+    .summary-team.us { background:var(--gold); color:var(--navy); text-align:right; }
     .summary-team strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:30px; }
     .summary-team span { font-size:12px; opacity:.85; }
     .summary-vs { font-family:Georgia,"Times New Roman",serif; font-weight:900; }

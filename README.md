@@ -22,7 +22,7 @@ offline senere.
 
 - Forsiden viser lagresultat, alle fem bekreftede turneringsrunder og valgfrie/sosiale runder.
 - Programmet viser tidsplanen for alle fem dagene, inkludert fly, transport, golf og måltider.
-- Spillersiden lar dere navngi de tolv spillerne, sette spillehandicap og fordele dem på Lag Blå og Lag Rød.
+- Spillersiden lar dere navngi de tolv spillerne, sette spillehandicap og fordele dem på Lag Blå og Lag Gull.
 - Lagsiden lar dere føre poeng for hver turneringsrunde og viser den samlede stillingen.
 
 Data lagres lokalt i nettleseren og synkroniseres ikke automatisk mellom telefoner.
