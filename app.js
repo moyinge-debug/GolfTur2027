@@ -1,11 +1,11 @@
 const STORAGE_KEY = "mallorcaOpen2027_players_v1";
 
 const tournamentRounds = [
-  { id:"r1", no:1, date:"Onsdag 7. april", time:"18:01", course:"Son Muntaner", holes:9, format:"2-mann lagkamp", confirmed:true },
-  { id:"r2", no:2, date:"Torsdag 8. april", time:"09:00", course:"Son Muntaner", holes:18, format:"Singles", confirmed:true },
-  { id:"r3", no:3, date:"Fredag 9. april", time:"14:00", course:"Son Vida", holes:18, format:"4-mann lagkamp", confirmed:true },
-  { id:"r4", no:4, date:"Lørdag 10. april", time:"14:00", course:"Son Quint", holes:18, format:"Match Play-finale", confirmed:true },
-  { id:"r5", no:5, date:"Søndag 11. april", time:"07:49", course:"Son Muntaner", holes:18, format:"Singles", confirmed:true }
+  { id:"r1", no:1, date:"Onsdag 7. april", time:"18:01", course:"Son Muntaner", holes:9, format:"2-mann Best Ball Match", confirmed:true },
+  { id:"r2", no:2, date:"Torsdag 8. april", time:"09:00", course:"Son Muntaner", holes:18, format:"2-mann Scramble Match", confirmed:true },
+  { id:"r3", no:3, date:"Fredag 9. april", time:"14:00", course:"Son Vida", holes:18, format:"2-mann Greensome Match", confirmed:true },
+  { id:"r4", no:4, date:"Lørdag 10. april", time:"14:00", course:"Son Quint", holes:18, format:"2-mann Best Ball Match Play", confirmed:true },
+  { id:"r5", no:5, date:"Søndag 11. april", time:"07:49", course:"Son Muntaner", holes:18, format:"Single Match", confirmed:true }
 ];
 
 const socialRounds = [
@@ -44,9 +44,11 @@ function freshState() {
     points:Object.fromEntries(tournamentRounds.map(round => [round.id,{eu:"",us:""}])),
     matches:Object.fromEntries(tournamentRounds.map(round => [
       round.id,
-      Array.from({ length: round.format==="Singles" ? 6 : 3 }, (_, i) => ({
-        black:"",
-        gold:"",
+      Array.from({ length: round.no===5 ? 6 : 3 }, (_, i) => ({
+        black1:"",
+        black2:"",
+        gold1:"",
+        gold2:"",
         result:""
       }))
     ]))
@@ -81,10 +83,12 @@ function loadState() {
     if (parsed.matches && typeof parsed.matches === "object") {
       tournamentRounds.forEach(round => {
         if (Array.isArray(parsed.matches[round.id])) {
-          const count = round.format==="Singles" ? 6 : 3;
+          const count = round.no===5 ? 6 : 3;
           initial.matches[round.id] = Array.from({ length:count }, (_, i) => ({
-            black:String(parsed.matches[round.id][i]?.black || ""),
-            gold:String(parsed.matches[round.id][i]?.gold || ""),
+            black1:String(parsed.matches[round.id][i]?.black1 || parsed.matches[round.id][i]?.black || ""),
+            black2:String(parsed.matches[round.id][i]?.black2 || ""),
+            gold1:String(parsed.matches[round.id][i]?.gold1 || parsed.matches[round.id][i]?.gold || ""),
+            gold2:String(parsed.matches[round.id][i]?.gold2 || ""),
             result:String(parsed.matches[round.id][i]?.result || "")
           }));
         }
@@ -367,15 +371,37 @@ function renderRoundsAndMatches() {
         <div class="round-matches">
           ${matches.map((match,index) => `
             <article class="round-match-card">
-              <h3>${round.format==="Singles" ? `Match ${index+1}` : `Lagmatch ${index+1}`}</h3>
+              <h3>${round.no===5 ? `Single Match ${index+1}` : `Lagmatch ${index+1}`}</h3>
               <div class="match-side">
-                <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="black" aria-label="Lag Svart">
-                  ${playerOptions(blackPlayers).replace(`value="${esc(match.black)}"`, `value="${esc(match.black)}" selected`)}
-                </select>
+                ${round.no===5 ? `
+                  <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="black1" aria-label="Lag Svart spiller">
+                    ${playerOptions(blackPlayers).replace(`value="${esc(match.black1)}"`, `value="${esc(match.black1)}" selected`)}
+                  </select>
+                ` : `
+                  <div class="grid" style="grid-template-columns:1fr;gap:6px">
+                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="black1" aria-label="Lag Svart spiller 1">
+                      ${playerOptions(blackPlayers).replace(`value="${esc(match.black1)}"`, `value="${esc(match.black1)}" selected`)}
+                    </select>
+                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="black2" aria-label="Lag Svart spiller 2">
+                      ${playerOptions(blackPlayers).replace(`value="${esc(match.black2)}"`, `value="${esc(match.black2)}" selected`)}
+                    </select>
+                  </div>
+                `}
                 <strong>VS</strong>
-                <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold" aria-label="Lag Gull">
-                  ${playerOptions(goldPlayers).replace(`value="${esc(match.gold)}"`, `value="${esc(match.gold)}" selected`)}
-                </select>
+                ${round.no===5 ? `
+                  <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold1" aria-label="Lag Gull spiller">
+                    ${playerOptions(goldPlayers).replace(`value="${esc(match.gold1)}"`, `value="${esc(match.gold1)}" selected`)}
+                  </select>
+                ` : `
+                  <div class="grid" style="grid-template-columns:1fr;gap:6px">
+                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold1" aria-label="Lag Gull spiller 1">
+                      ${playerOptions(goldPlayers).replace(`value="${esc(match.gold1)}"`, `value="${esc(match.gold1)}" selected`)}
+                    </select>
+                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold2" aria-label="Lag Gull spiller 2">
+                      ${playerOptions(goldPlayers).replace(`value="${esc(match.gold2)}"`, `value="${esc(match.gold2)}" selected`)}
+                    </select>
+                  </div>
+                `}
               </div>
               <div class="match-result">
                 <select data-match-round="${round.id}" data-match-index="${index}" data-match-result aria-label="Matchresultat">
