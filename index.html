@@ -99,6 +99,13 @@
     .match-card:nth-child(odd) { border-top-color:var(--gold); }
     .match-card h3 { margin:0 0 5px; font-size:16px; }
     .match-card p { margin:0 0 12px; color:var(--muted); font-size:12px; }
+    .round-matches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .round-match-card { border:1px solid var(--line); border-radius:14px; background:var(--white); padding:14px; }
+    .round-match-card h3 { margin:0 0 10px; font-size:16px; }
+    .match-side { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; }
+    .match-side select { min-width:0; }
+    .match-result { margin-top:10px; }
+    .match-result select { max-width:220px; }
     .point-row { display:grid; grid-template-columns:1fr 56px 56px; gap:8px; align-items:center; }
     .point-row input { text-align:center; }
     .team-summary { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; }
@@ -138,7 +145,7 @@
       .hero { min-height:205px; padding:18px; }
       .hero h2 { font-size:29px; }
       .front-overview { grid-template-columns:1fr; gap:10px; }
-      .round-grid,.team-roster-grid,.match-grid,.social-grid { grid-template-columns:1fr; }
+      .round-grid,.team-roster-grid,.match-grid,.round-matches,.social-grid { grid-template-columns:1fr; }
       .timeline-event { grid-template-columns:58px minmax(0,1fr); padding:11px; }
       .player-row { grid-template-columns:28px minmax(0,1fr) 62px 108px; padding:8px; }
       .card { padding:15px; }
@@ -157,6 +164,7 @@
       <button class="tab" data-page="program">Program</button>
       <button class="tab" data-page="spillere">Spillere</button>
       <button class="tab" data-page="lag">Lag</button>
+      <button class="tab" data-page="runder">Runder og Matcher</button>
     </nav>
   </header>
   <main>
@@ -164,6 +172,7 @@
     <section id="program" class="page"></section>
     <section id="spillere" class="page"></section>
     <section id="lag" class="page"></section>
+    <section id="runder" class="page"></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js" defer></script>

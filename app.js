@@ -41,7 +41,15 @@ const seededPlayers = [
 function freshState() {
   return {
     players: seededPlayers.map(player => ({...player})),
-    points:Object.fromEntries(tournamentRounds.map(round => [round.id,{eu:"",us:""}]))
+    points:Object.fromEntries(tournamentRounds.map(round => [round.id,{eu:"",us:""}])),
+    matches:Object.fromEntries(tournamentRounds.map(round => [
+      round.id,
+      Array.from({ length: round.format==="Singles" ? 6 : 3 }, (_, i) => ({
+        black:"",
+        gold:"",
+        result:""
+      }))
+    ]))
   };
 }
 
@@ -68,6 +76,18 @@ function loadState() {
           eu:String(parsed.points[round.id].eu ?? ""),
           us:String(parsed.points[round.id].us ?? "")
         };
+      });
+    }
+    if (parsed.matches && typeof parsed.matches === "object") {
+      tournamentRounds.forEach(round => {
+        if (Array.isArray(parsed.matches[round.id])) {
+          const count = round.format==="Singles" ? 6 : 3;
+          initial.matches[round.id] = Array.from({ length:count }, (_, i) => ({
+            black:String(parsed.matches[round.id][i]?.black || ""),
+            gold:String(parsed.matches[round.id][i]?.gold || ""),
+            result:String(parsed.matches[round.id][i]?.result || "")
+          }));
+        }
       });
     }
   } catch (error) {
@@ -104,6 +124,7 @@ function switchPage(page) {
   document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === page));
   document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.page === page));
   if (page==="program") renderProgram();
+  if (page==="runder") renderRoundsAndMatches();
 }
 
 document.querySelectorAll(".tab").forEach(button => {
@@ -324,7 +345,63 @@ function renderTeams() {
   });
 }
 
+function renderRoundsAndMatches() {
+  const blackPlayers = state.players.filter(player => player.team==="eu");
+  const goldPlayers = state.players.filter(player => player.team==="us");
+  const playerOptions = players => `<option value="">Velg spiller</option>${players.map(player =>
+    `<option value="${esc(player.id)}">${esc(player.name)} · HCP ${esc(player.hcp)}</option>`
+  ).join("")}`;
+
+  $("#runder").innerHTML = `
+    <div class="page-head"><div><h2>Runder og Matcher</h2><p>Se rundene og sett opp kampene mellom lagene.</p></div></div>
+    ${tournamentRounds.map(round => {
+      const matches = state.matches[round.id];
+      return `
+        <h2 class="section-title">Runde ${round.no} · ${esc(round.date)}</h2>
+        <article class="card" style="margin-bottom:12px">
+          <div class="row" style="justify-content:space-between;gap:10px">
+            <div><div class="eyebrow">${esc(round.course)} · kl. ${esc(round.time)}</div><h3 style="margin:4px 0 0">${esc(round.format)} · ${round.holes} hull</h3></div>
+            <span class="badge confirmed">Bekreftet</span>
+          </div>
+        </article>
+        <div class="round-matches">
+          ${matches.map((match,index) => `
+            <article class="round-match-card">
+              <h3>${round.format==="Singles" ? `Match ${index+1}` : `Lagmatch ${index+1}`}</h3>
+              <div class="match-side">
+                <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="black" aria-label="Lag Svart">
+                  ${playerOptions(blackPlayers).replace(`value="${esc(match.black)}"`, `value="${esc(match.black)}" selected`)}
+                </select>
+                <strong>VS</strong>
+                <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold" aria-label="Lag Gull">
+                  ${playerOptions(goldPlayers).replace(`value="${esc(match.gold)}"`, `value="${esc(match.gold)}" selected`)}
+                </select>
+              </div>
+              <div class="match-result">
+                <select data-match-round="${round.id}" data-match-index="${index}" data-match-result aria-label="Matchresultat">
+                  ${["", "Lag Svart", "Lag Gull", "Delt"].map(result =>
+                    `<option value="${esc(result)}" ${match.result===result?"selected":""}>${result || "Ikke avgjort"}</option>`
+                  ).join("")}
+                </select>
+              </div>
+            </article>`).join("")}
+        </div>`;
+    }).join("")}`;
+
+  $("#runder").querySelectorAll("[data-match-round]").forEach(select => {
+    select.addEventListener("change", () => {
+      const roundId = select.dataset.matchRound;
+      const match = state.matches[roundId][Number(select.dataset.matchIndex)];
+      if (select.dataset.matchResult !== undefined) match.result = select.value;
+      else match[select.dataset.matchSide] = select.value;
+      persist("Match oppdatert");
+      renderRoundsAndMatches();
+    });
+  });
+}
+
 renderFront();
 renderProgram();
 renderPlayers();
 renderTeams();
+renderRoundsAndMatches();
