@@ -1,7 +1,7 @@
 # Mallorca Open 2027
 
 Mobilvennlig PWA for golfturneringen 7.–11. april 2027. Appen har tre sider:
-Forside, Spillere og Lag, og bruker et golfturneringsuttrykk inspirert av rød, blå og marineblå visuell kontrast.
+Forside, Spillere og Lag, og bruker et golfturneringsuttrykk i svart og gull.
 
 Turneringen består av to lag med seks spillere på hvert lag og fem bekreftede
 turneringsrunder. Øvrige runder vises som valgfrie eller sosiale runder.
