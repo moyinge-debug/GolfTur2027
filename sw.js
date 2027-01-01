@@ -1,4 +1,4 @@
-const CACHE_NAME = "mallorca-open-2027-v18";
+const CACHE_NAME = "mallorca-open-2027-v19";
 const APP_FILES = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./Gemini_Generated_Image_aac5625615bc406a.jpeg"];
 
 self.addEventListener("install", event => {

@@ -73,6 +73,10 @@ function freshState() {
   return {
     players: seededPlayers.map(player => ({...player})),
     points:Object.fromEntries(tournamentRounds.map(round => [round.id,{eu:"",us:""}])),
+    individualScores:Object.fromEntries(["r1","r4","r5"].map(roundId => [
+      roundId,
+      Object.fromEntries(seededPlayers.map(player => [player.id,{gross:"",net:""}]))
+    ])),
     matches:Object.fromEntries(tournamentRounds.map(round => [
       round.id,
       seededMatches[round.id].map(match => ({ ...match }))
@@ -103,6 +107,21 @@ function loadState() {
           eu:String(parsed.points[round.id].eu ?? ""),
           us:String(parsed.points[round.id].us ?? "")
         };
+      });
+    }
+    if (parsed.individualScores && typeof parsed.individualScores === "object") {
+      ["r1","r4","r5"].forEach(roundId => {
+        if (parsed.individualScores[roundId] && typeof parsed.individualScores[roundId] === "object") {
+          statePlayerLoop: for (const player of seededPlayers) {
+            const score = parsed.individualScores[roundId][player.id];
+            if (score && typeof score === "object") {
+              initial.individualScores[roundId][player.id] = {
+                gross:String(score.gross ?? ""),
+                net:String(score.net ?? "")
+              };
+            }
+          }
+        }
       });
     }
     if (parsed.matches && typeof parsed.matches === "object") {
@@ -170,8 +189,35 @@ function teamTotals() {
   return {eu,us};
 }
 
+function individualLeaders() {
+  const gross=[];
+  const net=[];
+  state.players.forEach(player => {
+    let grossTotal=0, netTotal=0, grossEntries=0, netEntries=0;
+    ["r1","r4","r5"].forEach(roundId => {
+      const score=state.individualScores?.[roundId]?.[player.id];
+      const grossValue=Number(score?.gross);
+      const netValue=Number(score?.net);
+      if (Number.isFinite(grossValue) && grossValue>0) {
+        grossTotal+=grossValue;
+        grossEntries++;
+      }
+      if (Number.isFinite(netValue) && netValue>0) {
+        netTotal+=netValue;
+        netEntries++;
+      }
+    });
+    if (grossEntries) gross.push({player,gross:grossTotal,entries:grossEntries});
+    if (netEntries) net.push({player,net:netTotal,entries:netEntries});
+  });
+  gross.sort((a,b)=>a.gross-b.gross);
+  net.sort((a,b)=>a.net-b.net);
+  return {gross:gross[0]||null,net:net[0]||null};
+}
+
 function renderFront() {
   const totals = teamTotals();
+  const leaders=individualLeaders();
   const nextItem = programItems()[0];
   const dayLabels = ["","Onsdag 7. april","Torsdag 8. april","Fredag 9. april","Lørdag 10. april","Søndag 11. april"];
   $("#forside").innerHTML = `
@@ -192,6 +238,10 @@ function renderFront() {
           <div><strong>${totals.eu}</strong><span>Lag Svart</span></div>
           <div class="versus">VS</div>
           <div><strong>${totals.us}</strong><span>Lag Gull</span></div>
+        </div>
+        <div class="individual-leaders">
+          <div><span>Beste brutto</span><strong>${leaders.gross ? `${esc(leaders.gross.player.name)} · ${leaders.gross.gross}` : "–"}</strong></div>
+          <div><span>Beste netto</span><strong>${leaders.net ? `${esc(leaders.net.player.name)} · ${leaders.net.net}` : "–"}</strong></div>
         </div>
       </article>
     </div>
@@ -375,6 +425,26 @@ function renderTeams() {
   });
 }
 
+function individualScoreTable(round) {
+  if (![ "r1","r4","r5"].includes(round.id)) return "";
+  const scores=state.individualScores[round.id];
+  return `
+    <article class="card individual-score-card">
+      <div class="score-head">
+        <div><div class="eyebrow">Individuell score</div><h3>Brutto og netto</h3></div>
+        <span class="badge confirmed">${round.holes} hull</span>
+      </div>
+      <div class="individual-score-list">
+        ${state.players.map(player => `
+          <div class="individual-score-row">
+            <div class="individual-player"><strong>${esc(player.name)}</strong><span>HCP ${esc(player.hcp)}</span></div>
+            <label>Brutto<input type="number" min="1" max="300" inputmode="numeric" data-individual-round="${round.id}" data-player="${player.id}" data-score-kind="gross" value="${esc(scores[player.id]?.gross || "")}" placeholder="–"></label>
+            <label>Netto<input type="number" min="1" max="300" inputmode="numeric" data-individual-round="${round.id}" data-player="${player.id}" data-score-kind="net" value="${esc(scores[player.id]?.net || "")}" placeholder="–"></label>
+          </div>`).join("")}
+      </div>
+    </article>`;
+}
+
 function renderRoundsAndMatches() {
   const blackPlayers = state.players.filter(player => player.team==="eu");
   const goldPlayers = state.players.filter(player => player.team==="us");
@@ -394,6 +464,7 @@ function renderRoundsAndMatches() {
             <span class="badge confirmed">Bekreftet</span>
           </div>
         </article>
+        ${individualScoreTable(round)}
         <div class="round-matches">
           ${matches.map((match,index) => `
             <article class="round-match-card">
@@ -439,6 +510,18 @@ function renderRoundsAndMatches() {
             </article>`).join("")}
         </div>`;
     }).join("")}`;
+
+  $("#runder").querySelectorAll("[data-individual-round]").forEach(input => {
+    input.addEventListener("change", () => {
+      const roundId=input.dataset.individualRound;
+      const playerId=input.dataset.player;
+      const kind=input.dataset.scoreKind;
+      const value=input.value === "" ? "" : String(Math.max(1,Number(input.value)||1));
+      state.individualScores[roundId][playerId][kind]=value;
+      persist("Individuell score oppdatert");
+      renderFront();
+    });
+  });
 
   $("#runder").querySelectorAll("[data-match-round]").forEach(select => {
     select.addEventListener("change", () => {
