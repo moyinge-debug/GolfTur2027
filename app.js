@@ -120,7 +120,7 @@ function renderFront() {
         <h2>Tolv kompiser fra Norge møtes over fem turneringsrunder.</h2>
         <p>7.–11. april · 12 spillere · 2 lag · 6 spillere på hvert lag</p>
         <div class="scoreboard">
-          <div class="team-score"><div class="score-number eu">${totals.eu}</div><div class="score-name">Lag Blå</div></div>
+          <div class="team-score"><div class="score-number eu">${totals.eu}</div><div class="score-name">Lag Svart</div></div>
           <div class="score-vs">VS</div>
           <div class="team-score us"><div class="score-name">Lag Gull</div><div class="score-number us-score">${totals.us}</div></div>
         </div>
@@ -208,7 +208,7 @@ function roster(team) {
           <input aria-label="Spillernavn" data-player="${esc(player.id)}" data-field="name" value="${esc(player.name)}">
           <input aria-label="Spillehandicap" type="number" min="0" max="54" step="0.1" data-player="${esc(player.id)}" data-field="hcp" value="${esc(player.hcp)}">
           <select aria-label="Lag" data-player="${esc(player.id)}" data-field="team">
-            <option value="eu" ${team==="eu"?"selected":""}>Lag Blå</option>
+            <option value="eu" ${team==="eu"?"selected":""}>Lag Svart</option>
             <option value="us" ${team==="us"?"selected":""}>Lag Gull</option>
           </select>
         </div>`;
@@ -222,7 +222,7 @@ function renderPlayers() {
     <div class="page-head"><div><h2>Spillere</h2><p>To lag. Seks spillere på hvert lag.</p></div></div>
     <div class="team-roster-grid">
       <section class="card roster-card">
-        <div class="roster-head eu"><h3>Lag Blå</h3><span>${euCount} / 6 spillere</span></div>
+        <div class="roster-head eu"><h3>Lag Svart</h3><span>${euCount} / 6 spillere</span></div>
         ${roster("eu") || `<div style="padding:16px;color:var(--muted)">Ingen spillere</div>`}
       </section>
       <section class="card roster-card">
@@ -259,7 +259,7 @@ function renderTeams() {
   $("#lag").innerHTML = `
     <div class="page-head"><div><h2>Lag</h2><p>Turneringspoeng og lagkampoppfølging.</p></div></div>
     <div class="card team-summary">
-      <div class="summary-team eu"><span>Lag Blå</span><strong>${totals.eu}</strong></div>
+      <div class="summary-team eu"><span>Lag Svart</span><strong>${totals.eu}</strong></div>
       <div class="summary-vs">VS</div>
       <div class="summary-team us"><span>Lag Gull</span><strong>${totals.us}</strong></div>
     </div>
@@ -274,10 +274,10 @@ function renderTeams() {
             <p>kl. ${esc(round.time)} · ${round.holes} hull</p>
             <div class="point-row">
               <strong>Lagpoeng</strong>
-              <input aria-label="Lag Blå poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="eu" value="${esc(points.eu)}" title="Lag Blå">
+              <input aria-label="Lag Svart poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="eu" value="${esc(points.eu)}" title="Lag Svart">
               <input aria-label="Lag Gull poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="us" value="${esc(points.us)}" title="Lag Gull">
             </div>
-            <p class="footnote">Skriv poeng til Lag Blå og Lag Gull.</p>
+            <p class="footnote">Skriv poeng til Lag Svart og Lag Gull.</p>
           </article>`;
       }).join("")}
     </div>

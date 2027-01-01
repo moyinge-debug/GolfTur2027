@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102d63">
+  <meta name="theme-color" content="#17130a">
   <meta name="description" content="Mallorca Open 2027">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./Gemini_Generated_Image_aac5625615bc406a.jpeg" type="image/jpeg">
   <title>Mallorca Open 2027</title>
   <style>
     :root {
-      --navy:#102d63;
-      --blue:#1b4d91;
-      --gold:#d4b457;
-      --cream:#f7f5ed;
+      --navy:#17130a;
+      --blue:#17130a;
+      --gold:#d5ad45;
+      --cream:#faf7ed;
       --white:#fff;
       --ink:#17212b;
-      --muted:#657168;
-      --line:#dddccb;
-      --green:#2f6753;
-      --shadow:0 14px 34px rgba(16,45,99,.10);
+      --muted:#746d5e;
+      --line:#dfd8c5;
+      --green:#17130a;
+      --shadow:0 14px 34px rgba(23,19,10,.10);
     }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -30,9 +30,9 @@
     .crest { width:52px; height:52px; flex:none; display:grid; place-items:center; overflow:hidden; border:2px solid #fff; border-radius:50%; background:white; box-shadow:0 2px 10px rgba(7,31,51,.24); }
     .crest img { width:100%; height:100%; object-fit:cover; }
     .brand-row h1 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:20px; letter-spacing:.02em; }
-    .brand-row p { margin:2px 0 0; color:#cbd7e2; font-size:12px; }
+    .brand-row p { margin:2px 0 0; color:#d8c994; font-size:12px; }
     .tabs { max-width:1060px; margin:auto; display:flex; padding:0 18px; }
-    .tab { flex:0 0 auto; border:0; border-bottom:4px solid transparent; background:transparent; color:#cbd7e2; padding:11px 15px 9px; font-weight:800; }
+    .tab { flex:0 0 auto; border:0; border-bottom:4px solid transparent; background:transparent; color:#d8c994; padding:11px 15px 9px; font-weight:800; }
     .tab.active { color:white; border-bottom-color:white; }
     main { max-width:1060px; margin:auto; padding:20px 18px 90px; }
     .page { display:none; }
@@ -45,9 +45,9 @@
     .hero:before { content:""; position:absolute; right:-58px; top:-78px; width:270px; height:270px; border:1px solid rgba(255,255,255,.24); border-radius:50%; box-shadow:0 0 0 28px rgba(255,255,255,.05),0 0 0 56px rgba(255,255,255,.04); }
     .hero-inner { position:relative; z-index:1; max-width:620px; }
     .eyebrow { color:var(--muted); font-size:11px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
-    .hero .eyebrow { color:#d8e4ed; }
+    .hero .eyebrow { color:#e9d88f; }
     .hero h2 { margin:7px 0 8px; max-width:560px; font-family:Georgia,"Times New Roman",serif; font-size:36px; line-height:1.05; }
-    .hero p { margin:0; color:#dce7ef; }
+    .hero p { margin:0; color:#e9dfb7; }
     .scoreboard { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; margin-top:24px; max-width:520px; }
     .team-score { display:flex; align-items:center; gap:10px; }
     .team-score.us { justify-content:flex-end; }
@@ -55,7 +55,7 @@
     .score-number { min-width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:white; font-size:22px; font-weight:950; }
     .score-number.eu { background:var(--blue); }
     .score-number.us-score { background:var(--gold); color:var(--navy); }
-    .score-vs { color:#cbd7e2; font-family:Georgia,"Times New Roman",serif; }
+    .score-vs { color:#d8c994; font-family:Georgia,"Times New Roman",serif; }
     .section-title { margin:22px 0 10px; font-family:Georgia,"Times New Roman",serif; font-size:21px; }
     .round-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .round-card { position:relative; display:flex; gap:14px; align-items:flex-start; border-left:5px solid var(--blue); }
@@ -63,8 +63,8 @@
     .round-no { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:white; font-weight:950; }
     .round-card h3 { margin:1px 0 4px; font-size:16px; }
     .round-card p { margin:2px 0; color:var(--muted); font-size:13px; }
-    .badge { display:inline-flex; align-items:center; border-radius:99px; padding:4px 9px; background:#edf1e8; color:var(--green); font-size:11px; font-weight:900; }
-    .badge.confirmed { background:#e7efe9; color:var(--green); }
+    .badge { display:inline-flex; align-items:center; border-radius:99px; padding:4px 9px; background:#f3ebcf; color:#17130a; font-size:11px; font-weight:900; }
+    .badge.confirmed { background:#17130a; color:#f5d778; }
     .badge.optional { background:#f7ecc5; color:#705819; }
     .social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     .social-card { padding:14px; border:1px dashed #c7ad5c; background:#fffdf4; border-radius:14px; }
