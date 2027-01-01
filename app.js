@@ -154,6 +154,7 @@ function switchPage(page) {
   document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.page === page));
   if (page==="program") renderProgram();
   if (page==="runder") renderRoundsAndMatches();
+  window.scrollTo({ top:0, behavior:"smooth" });
 }
 
 document.querySelectorAll(".tab").forEach(button => {
