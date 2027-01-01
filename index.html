@@ -10,6 +10,7 @@
   <title>Mallorca Open 2027</title>
   <style>
     :root {
+      color-scheme:dark;
       --navy:#0a0a0a;
       --black:#0a0a0a;
       --gold:#e7b51b;
@@ -42,6 +43,7 @@
     .page-head { height:68px; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:4px 0 16px; }
     .page-head>div { min-height:58px; display:flex; flex-direction:column; justify-content:flex-end; }
     .page-head h2 { height:36px; margin:0; font-family:Georgia,"Times New Roman",serif; font-size:30px; line-height:36px; }
+    h1,h2,h3,h4,strong { color:inherit; }
     .page-head p { height:21px; margin:3px 0 0; color:var(--muted); line-height:21px; }
     .card { background:linear-gradient(145deg,rgba(28,28,28,.98),rgba(20,20,20,.98)); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); transition:transform .2s,border-color .2s,box-shadow .2s; }
     .card:hover { border-color:rgba(231,181,27,.28); }
@@ -62,7 +64,7 @@
     .overview-standing { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; text-align:center; }
     .overview-standing strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:24px; }
     .overview-standing span { display:block; color:var(--muted); font-size:11px; font-weight:850; text-transform:uppercase; }
-    .overview-standing .versus { color:var(--navy); font-family:Georgia,"Times New Roman",serif; font-size:13px; }
+    .overview-standing .versus { color:var(--gold); font-family:Georgia,"Times New Roman",serif; font-size:13px; }
     .individual-leaders { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
     .individual-leaders span { display:block; color:var(--muted); font-size:10px; font-weight:900; text-transform:uppercase; }
     .individual-leaders strong { display:block; margin-top:2px; font-size:13px; }
@@ -100,7 +102,9 @@
     .player-row { display:grid; grid-template-columns:34px minmax(0,1fr) 72px 118px; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px solid var(--line); }
     .player-row:last-child { border-bottom:0; }
     .player-no { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:#29291f; color:var(--gold); font-weight:900; font-size:12px; }
-    input,select { width:100%; border:1px solid #4a4536; border-radius:9px; background:#101010; color:var(--ink); padding:9px 10px; transition:border-color .18s,box-shadow .18s,background .18s; }
+    input,select { width:100%; border:1px solid #4a4536; border-radius:9px; background:#101010; color:#fffaf0; padding:9px 10px; transition:border-color .18s,box-shadow .18s,background .18s; }
+    input::placeholder { color:#a49c85; opacity:1; }
+    select option { background:#101010; color:#fffaf0; }
     input:focus,select:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(231,181,27,.14); background:#151515; }
     .player-row select { padding:8px; }
     .hcp-label { color:var(--muted); font-size:11px; }
@@ -115,6 +119,7 @@
     .round-match-card h3 { margin:0 0 10px; font-size:16px; }
     .match-side { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; }
     .match-side select { min-width:0; }
+    .match-side strong { color:var(--gold); }
     .match-result { margin-top:10px; }
     .match-result select { max-width:220px; }
     .individual-score-card { margin-bottom:12px; }
@@ -128,13 +133,14 @@
     .individual-score-row input { margin-top:3px; text-align:center; }
     .point-row { display:grid; grid-template-columns:1fr 56px 56px; gap:8px; align-items:center; }
     .point-row input { text-align:center; }
+    .point-row strong { color:var(--ink); }
     .team-summary { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; }
     .summary-team { border-radius:14px; padding:14px; color:white; }
     .summary-team.eu { background:var(--black); }
     .summary-team.us { background:var(--gold); color:var(--navy); text-align:right; }
     .summary-team strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:30px; }
     .summary-team span { font-size:12px; opacity:.85; }
-    .summary-vs { font-family:Georgia,"Times New Roman",serif; font-weight:900; }
+    .summary-vs { color:var(--gold); font-family:Georgia,"Times New Roman",serif; font-weight:900; }
     .btn { border:1px solid rgba(231,181,27,.45); border-radius:9px; background:var(--gold); color:#0a0a0a; padding:9px 12px; font-weight:900; transition:transform .18s,box-shadow .18s,filter .18s; }
     .btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(231,181,27,.16); filter:brightness(1.05); }
     .footnote { color:var(--muted); font-size:11px; margin:9px 0 0; }
@@ -142,8 +148,9 @@
     .toast.show { transform:translate(-50%,0); opacity:1; }
     .toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
     .toolbar select { width:auto; min-width:170px; }
+    .toolbar .muted { color:#d0c8af; }
     .day-plan { margin-top:18px; }
-    .day-plan h3 { margin:0 0 8px; font-family:Georgia,"Times New Roman",serif; }
+    .day-plan h3 { margin:0 0 8px; color:var(--gold); font-family:Georgia,"Times New Roman",serif; }
     .timeline { position:relative; display:grid; gap:8px; padding-left:16px; }
     .timeline:before { content:""; position:absolute; left:5px; top:7px; bottom:7px; width:2px; background:var(--line); }
     .timeline-event { position:relative; display:grid; grid-template-columns:82px minmax(0,1fr); gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:13px; background:#171717; transition:transform .18s,border-color .18s; }
