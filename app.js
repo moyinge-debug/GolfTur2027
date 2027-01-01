@@ -237,7 +237,7 @@ function renderFront() {
         <div class="overview-standing">
           <div><strong>${totals.eu}</strong><span>Lag Svart</span></div>
           <div class="versus">VS</div>
-          <div><strong>${totals.us}</strong><span>Lag Gull</span></div>
+          <div><strong>${totals.us}</strong><span>Lag Hvit</span></div>
         </div>
         <div class="individual-leaders">
           <div><span>Beste brutto</span><strong>${leaders.gross ? `${esc(leaders.gross.player.name)} · ${leaders.gross.gross}` : "–"}</strong></div>
@@ -253,7 +253,7 @@ function renderFront() {
         <div class="scoreboard">
           <div class="team-score"><div class="score-number eu">${totals.eu}</div><div class="score-name">Lag Svart</div></div>
           <div class="score-vs">VS</div>
-          <div class="team-score us"><div class="score-name">Lag Gull</div><div class="score-number us-score">${totals.us}</div></div>
+          <div class="team-score us"><div class="score-name">Lag Hvit</div><div class="score-number us-score">${totals.us}</div></div>
         </div>
       </div>
     </div>
@@ -340,7 +340,7 @@ function roster(team) {
           <input aria-label="Spillehandicap" type="number" min="0" max="54" step="0.1" data-player="${esc(player.id)}" data-field="hcp" value="${esc(player.hcp)}">
           <select aria-label="Lag" data-player="${esc(player.id)}" data-field="team">
             <option value="eu" ${team==="eu"?"selected":""}>Lag Svart</option>
-            <option value="us" ${team==="us"?"selected":""}>Lag Gull</option>
+            <option value="us" ${team==="us"?"selected":""}>Lag Hvit</option>
           </select>
         </div>`;
     }).join("");
@@ -357,7 +357,7 @@ function renderPlayers() {
         ${roster("eu") || `<div style="padding:16px;color:var(--muted)">Ingen spillere</div>`}
       </section>
       <section class="card roster-card">
-        <div class="roster-head us"><h3>Lag Gull</h3><span>${usCount} / 6 spillere</span></div>
+        <div class="roster-head us"><h3>Lag Hvit</h3><span>${usCount} / 6 spillere</span></div>
         ${roster("us") || `<div style="padding:16px;color:var(--muted)">Ingen spillere</div>`}
       </section>
     </div>
@@ -392,7 +392,7 @@ function renderTeams() {
     <div class="card team-summary">
       <div class="summary-team eu"><span>Lag Svart</span><strong>${totals.eu}</strong></div>
       <div class="summary-vs">VS</div>
-      <div class="summary-team us"><span>Lag Gull</span><strong>${totals.us}</strong></div>
+      <div class="summary-team us"><span>Lag Hvit</span><strong>${totals.us}</strong></div>
     </div>
     <h2 class="section-title">Turneringsrunder</h2>
     <div class="match-grid">
@@ -406,9 +406,9 @@ function renderTeams() {
             <div class="point-row">
               <strong>Lagpoeng</strong>
               <input aria-label="Lag Svart poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="eu" value="${esc(points.eu)}" title="Lag Svart">
-              <input aria-label="Lag Gull poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="us" value="${esc(points.us)}" title="Lag Gull">
+              <input aria-label="Lag Hvit poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="us" value="${esc(points.us)}" title="Lag Hvit">
             </div>
-            <p class="footnote">Skriv poeng til Lag Svart og Lag Gull.</p>
+            <p class="footnote">Skriv poeng til Lag Svart og Lag Hvit.</p>
           </article>`;
       }).join("")}
     </div>
@@ -486,15 +486,15 @@ function renderRoundsAndMatches() {
                 `}
                 <strong>VS</strong>
                 ${round.no===5 ? `
-                  <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold1" aria-label="Lag Gull spiller">
+                  <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold1" aria-label="Lag Hvit spiller">
                     ${playerOptions(goldPlayers).replace(`value="${esc(match.gold1)}"`, `value="${esc(match.gold1)}" selected`)}
                   </select>
                 ` : `
                   <div class="grid" style="grid-template-columns:1fr;gap:6px">
-                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold1" aria-label="Lag Gull spiller 1">
+                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold1" aria-label="Lag Hvit spiller 1">
                       ${playerOptions(goldPlayers).replace(`value="${esc(match.gold1)}"`, `value="${esc(match.gold1)}" selected`)}
                     </select>
-                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold2" aria-label="Lag Gull spiller 2">
+                    <select data-match-round="${round.id}" data-match-index="${index}" data-match-side="gold2" aria-label="Lag Hvit spiller 2">
                       ${playerOptions(goldPlayers).replace(`value="${esc(match.gold2)}"`, `value="${esc(match.gold2)}" selected`)}
                     </select>
                   </div>
@@ -502,7 +502,7 @@ function renderRoundsAndMatches() {
               </div>
               <div class="match-result">
                 <select data-match-round="${round.id}" data-match-index="${index}" data-match-result aria-label="Matchresultat">
-                  ${["", "Lag Svart", "Lag Gull", "Delt"].map(result =>
+                  ${["", "Lag Svart", "Lag Hvit", "Delt"].map(result =>
                     `<option value="${esc(result)}" ${match.result===result?"selected":""}>${result || "Ikke avgjort"}</option>`
                   ).join("")}
                 </select>
