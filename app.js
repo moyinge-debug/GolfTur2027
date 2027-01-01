@@ -38,19 +38,44 @@ const seededPlayers = [
   { id:"p12", name:"Ørjan", hcp:20.0, team:"us" }
 ];
 
+const seededMatches = {
+  r1:[
+    { black1:"p2", black2:"p10", gold1:"p5", gold2:"p11", result:"" },
+    { black1:"p4", black2:"p6", gold1:"p7", gold2:"p12", result:"" },
+    { black1:"p1", black2:"p8", gold1:"p3", gold2:"p9", result:"" }
+  ],
+  r2:[
+    { black1:"p1", black2:"p6", gold1:"p3", gold2:"p5", result:"" },
+    { black1:"p8", black2:"p10", gold1:"p11", gold2:"p12", result:"" },
+    { black1:"p2", black2:"p4", gold1:"p7", gold2:"p9", result:"" }
+  ],
+  r3:[
+    { black1:"p6", black2:"p10", gold1:"p9", gold2:"p12", result:"" },
+    { black1:"p1", black2:"p4", gold1:"p3", gold2:"p11", result:"" },
+    { black1:"p2", black2:"p8", gold1:"p5", gold2:"p7", result:"" }
+  ],
+  r4:[
+    { black1:"p2", black2:"p6", gold1:"p5", gold2:"p12", result:"" },
+    { black1:"p1", black2:"p10", gold1:"p3", gold2:"p7", result:"" },
+    { black1:"p4", black2:"p8", gold1:"p9", gold2:"p11", result:"" }
+  ],
+  r5:[
+    { black1:"p8", gold1:"p7", result:"" },
+    { black1:"p10", gold1:"p9", result:"" },
+    { black1:"p1", gold1:"p12", result:"" },
+    { black1:"p2", gold1:"p3", result:"" },
+    { black1:"p6", gold1:"p11", result:"" },
+    { black1:"p4", gold1:"p5", result:"" }
+  ]
+};
+
 function freshState() {
   return {
     players: seededPlayers.map(player => ({...player})),
     points:Object.fromEntries(tournamentRounds.map(round => [round.id,{eu:"",us:""}])),
     matches:Object.fromEntries(tournamentRounds.map(round => [
       round.id,
-      Array.from({ length: round.no===5 ? 6 : 3 }, (_, i) => ({
-        black1:"",
-        black2:"",
-        gold1:"",
-        gold2:"",
-        result:""
-      }))
+      seededMatches[round.id].map(match => ({ ...match }))
     ]))
   };
 }
@@ -85,10 +110,10 @@ function loadState() {
         if (Array.isArray(parsed.matches[round.id])) {
           const count = round.no===5 ? 6 : 3;
           initial.matches[round.id] = Array.from({ length:count }, (_, i) => ({
-            black1:String(parsed.matches[round.id][i]?.black1 || parsed.matches[round.id][i]?.black || ""),
-            black2:String(parsed.matches[round.id][i]?.black2 || ""),
-            gold1:String(parsed.matches[round.id][i]?.gold1 || parsed.matches[round.id][i]?.gold || ""),
-            gold2:String(parsed.matches[round.id][i]?.gold2 || ""),
+            black1:String(parsed.matches[round.id][i]?.black1 || seededMatches[round.id][i].black1 || ""),
+            black2:String(parsed.matches[round.id][i]?.black2 || seededMatches[round.id][i].black2 || ""),
+            gold1:String(parsed.matches[round.id][i]?.gold1 || seededMatches[round.id][i].gold1 || ""),
+            gold2:String(parsed.matches[round.id][i]?.gold2 || seededMatches[round.id][i].gold2 || ""),
             result:String(parsed.matches[round.id][i]?.result || "")
           }));
         }
