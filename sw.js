@@ -1,5 +1,5 @@
-const CACHE_NAME = "arabella-ryder-cup-2027-v2";
-const APP_FILES = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "mallorca-open-2027-v5";
+const APP_FILES = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./Gemini_Generated_Image_aac5625615bc406a.jpeg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));

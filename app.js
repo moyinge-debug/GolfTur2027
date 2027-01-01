@@ -1,4 +1,4 @@
-const STORAGE_KEY = "arabellaRyderCup2027_v1";
+const STORAGE_KEY = "arabellaGolf2027_v1";
 
 const tournamentRounds = [
   { id:"r1", no:1, date:"Onsdag 7. april", time:"18:01", course:"Son Muntaner", holes:9, format:"2-mann lagkamp", confirmed:true },
@@ -12,6 +12,15 @@ const socialRounds = [
   { date:"Torsdag 8. april", time:"14:00", course:"Son Vida", title:"Valgfri runde", detail:"Scramble eller sosial lagrunde" },
   { date:"Fredag 9. april", time:"08:00", course:"Son Quint", title:"Valgfri runde", detail:"Slag netto eller sosiale spill" },
   { date:"Lørdag 10. april", time:"08:00", course:"Son Muntaner", title:"Valgfri runde", detail:"Sosial semifinale eller treningsrunde" }
+];
+
+const programMeals = [
+  { day:1, date:"Onsdag 7. april", time:"Etter golf", title:"Sen middag", note:"Sjekk hotellrestaurant ved Arabella til kl. 21:00, for eksempel Es Carbó eller Castillo Hotel Son Vida." },
+  { day:2, date:"Torsdag 8. april", time:"Mellom rundene", title:"Rask lunsj", note:"Kort lunsjpause mellom rundene – avklar mat og transport mellom banene." },
+  { day:2, date:"Torsdag 8. april", time:"Kveld", title:"Tapas / pinchos i Palma", note:"Delingsretter. Bestill bord for 12." },
+  { day:3, date:"Fredag 9. april", time:"Kveld", title:"Grillkveld eller tradisjonell celler", note:"Kjøtt-/grillkveld eller tradisjonell celler i Palma. Bestill bord for 12." },
+  { day:4, date:"Lørdag 10. april", time:"Etter golf", title:"Avslutningsmiddag", note:"Middag etter turneringsrunden. Bestill bord for 12." },
+  { day:5, date:"Søndag 11. april", time:"Før avreise", title:"Frokost og tidlig brunsj", note:"Frokost og tidlig lunsj/brunsj før transport til flyplassen." }
 ];
 
 const seededPlayers = Array.from({ length:12 }, (_, i) => ({
@@ -86,6 +95,7 @@ function persist(message="") {
 function switchPage(page) {
   document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === page));
   document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.page === page));
+  if (page==="program") renderProgram();
 }
 
 document.querySelectorAll(".tab").forEach(button => {
@@ -106,13 +116,13 @@ function renderFront() {
   $("#forside").innerHTML = `
     <div class="card hero">
       <div class="hero-inner">
-        <div class="eyebrow">The Arabella Cup · Mallorca 2027</div>
-        <h2>Europa møter USA over fem turneringsrunder.</h2>
+        <div class="eyebrow">Mallorca Open 2027 · Mallorca</div>
+        <h2>Tolv kompiser fra Norge møtes over fem turneringsrunder.</h2>
         <p>7.–11. april · 12 spillere · 2 lag · 6 spillere på hvert lag</p>
         <div class="scoreboard">
-          <div class="team-score"><div class="score-number eu">${totals.eu}</div><div class="score-name">Team Europa</div></div>
+          <div class="team-score"><div class="score-number eu">${totals.eu}</div><div class="score-name">Lag Blå</div></div>
           <div class="score-vs">VS</div>
-          <div class="team-score us"><div class="score-name">Team USA</div><div class="score-number us-score">${totals.us}</div></div>
+          <div class="team-score us"><div class="score-name">Lag Rød</div><div class="score-number us-score">${totals.us}</div></div>
         </div>
       </div>
     </div>
@@ -141,6 +151,52 @@ function renderFront() {
     </div>`;
 }
 
+function programItems() {
+  const items = [
+    { day:1, time:"06:30", type:"flight", title:"Utreise · til Palma", note:"Avreise 06:30 · ankomst Palma 14:50 · 1 stopp · reisetid 8 t 20 min." },
+    { day:1, time:"15:00", type:"transport", title:"Transport fra flyplassen", note:"Avtal hentetid og transfer til hotellet." },
+    ...tournamentRounds.map(round => ({
+      day:round.no === 5 ? 5 : round.no === 4 ? 4 : round.no === 3 ? 3 : round.no === 2 ? 2 : 1,
+      time:round.time,
+      type:"golf",
+      title:`Runde ${round.no} · ${round.course}`,
+      note:`${round.holes} hull · ${round.format} · Bekreftet`
+    })),
+    ...programMeals.map(meal => ({ day:meal.day, time:meal.time, type:"meal", title:meal.title, note:meal.note })),
+    { day:5, time:"13:30", type:"transport", title:"Transport til flyplassen", note:"Avtal hentetid for minibuss eller taxi før avreise." },
+    { day:5, time:"16:15", type:"flight", title:"Hjemreise · Palma → Kristiansand", note:"Avreise 16:15 · ankomst Kristiansand 23:00 · 1 stopp · reisetid 6 t 45 min." }
+  ];
+  return items.sort((a,b) => a.day-b.day || a.time.localeCompare(b.time));
+}
+
+function renderProgram() {
+  const dayLabels = ["","Onsdag 7. april","Torsdag 8. april","Fredag 9. april","Lørdag 10. april","Søndag 11. april"];
+  const filter = $("#program-day")?.value || "all";
+  const items = programItems().filter(item => filter==="all" || item.day===Number(filter));
+  const days = [...new Set(items.map(item => item.day))];
+  $("#program").innerHTML = `
+    <div class="page-head"><div><h2>Program</h2><p>Fly, transport, golf og måltider.</p></div></div>
+    <div class="toolbar">
+      <select id="program-day" aria-label="Vis dag">
+        <option value="all" ${filter==="all"?"selected":""}>Alle dager</option>
+        ${dayLabels.slice(1).map((day,index) => `<option value="${index+1}" ${filter===String(index+1)?"selected":""}>${day}</option>`).join("")}
+      </select>
+      <span class="muted">${items.length} hendelser</span>
+    </div>
+    ${days.map(day => `
+      <div class="day-plan">
+        <h3>${dayLabels[day]}</h3>
+        <div class="timeline">
+          ${items.filter(item => item.day===day).map(item => `
+            <article class="timeline-event ${esc(item.type)}">
+              <div class="timeline-time">${esc(item.time)}</div>
+              <div><h4>${esc(item.title)}</h4><p>${esc(item.note)}</p></div>
+            </article>`).join("")}
+        </div>
+      </div>`).join("") || `<div class="card">Ingen hendelser denne dagen.</div>`}`;
+  $("#program-day").addEventListener("change", renderProgram);
+}
+
 function roster(team) {
   return state.players
     .filter(player => player.team === team)
@@ -152,8 +208,8 @@ function roster(team) {
           <input aria-label="Spillernavn" data-player="${esc(player.id)}" data-field="name" value="${esc(player.name)}">
           <input aria-label="Spillehandicap" type="number" min="0" max="54" step="0.1" data-player="${esc(player.id)}" data-field="hcp" value="${esc(player.hcp)}">
           <select aria-label="Lag" data-player="${esc(player.id)}" data-field="team">
-            <option value="eu" ${team==="eu"?"selected":""}>Team Europa</option>
-            <option value="us" ${team==="us"?"selected":""}>Team USA</option>
+            <option value="eu" ${team==="eu"?"selected":""}>Lag Blå</option>
+            <option value="us" ${team==="us"?"selected":""}>Lag Rød</option>
           </select>
         </div>`;
     }).join("");
@@ -166,11 +222,11 @@ function renderPlayers() {
     <div class="page-head"><div><h2>Spillere</h2><p>To lag. Seks spillere på hvert lag.</p></div></div>
     <div class="team-roster-grid">
       <section class="card roster-card">
-        <div class="roster-head eu"><h3>Team Europa</h3><span>${euCount} / 6 spillere</span></div>
+        <div class="roster-head eu"><h3>Lag Blå</h3><span>${euCount} / 6 spillere</span></div>
         ${roster("eu") || `<div style="padding:16px;color:var(--muted)">Ingen spillere</div>`}
       </section>
       <section class="card roster-card">
-        <div class="roster-head us"><h3>Team USA</h3><span>${usCount} / 6 spillere</span></div>
+        <div class="roster-head us"><h3>Lag Rød</h3><span>${usCount} / 6 spillere</span></div>
         ${roster("us") || `<div style="padding:16px;color:var(--muted)">Ingen spillere</div>`}
       </section>
     </div>
@@ -203,9 +259,9 @@ function renderTeams() {
   $("#lag").innerHTML = `
     <div class="page-head"><div><h2>Lag</h2><p>Turneringspoeng og lagkampoppfølging.</p></div></div>
     <div class="card team-summary">
-      <div class="summary-team eu"><span>Team Europa</span><strong>${totals.eu}</strong></div>
+      <div class="summary-team eu"><span>Lag Blå</span><strong>${totals.eu}</strong></div>
       <div class="summary-vs">VS</div>
-      <div class="summary-team us"><span>Team USA</span><strong>${totals.us}</strong></div>
+      <div class="summary-team us"><span>Lag Rød</span><strong>${totals.us}</strong></div>
     </div>
     <h2 class="section-title">Turneringsrunder</h2>
     <div class="match-grid">
@@ -218,10 +274,10 @@ function renderTeams() {
             <p>kl. ${esc(round.time)} · ${round.holes} hull</p>
             <div class="point-row">
               <strong>Lagpoeng</strong>
-              <input aria-label="Europa poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="eu" value="${esc(points.eu)}" title="Team Europa">
-              <input aria-label="USA poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="us" value="${esc(points.us)}" title="Team USA">
+              <input aria-label="Lag Blå poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="eu" value="${esc(points.eu)}" title="Lag Blå">
+              <input aria-label="Lag Rød poeng" type="number" min="0" max="18" step="0.5" data-round="${round.id}" data-team="us" value="${esc(points.us)}" title="Lag Rød">
             </div>
-            <p class="footnote">Skriv poeng til Team Europa og Team USA.</p>
+            <p class="footnote">Skriv poeng til Lag Blå og Lag Rød.</p>
           </article>`;
       }).join("")}
     </div>
@@ -239,5 +295,6 @@ function renderTeams() {
 }
 
 renderFront();
+renderProgram();
 renderPlayers();
 renderTeams();
