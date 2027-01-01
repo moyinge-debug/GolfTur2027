@@ -383,7 +383,7 @@ function renderRoundsAndMatches() {
   ).join("")}`;
 
   $("#runder").innerHTML = `
-    <div class="page-head"><div><h2>Runder og Matcher</h2><p>Se rundene og sett opp kampene mellom lagene.</p></div></div>
+    <div class="page-head"><div><h2>Scoring</h2><p>Se rundene og sett opp kampene mellom lagene.</p></div></div>
     ${tournamentRounds.map(round => {
       const matches = state.matches[round.id];
       return `

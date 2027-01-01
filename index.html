@@ -39,9 +39,10 @@
     .page { display:none; }
     .page.active { display:block; animation:pageEnter .32s ease-out; }
     @keyframes pageEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
-    .page-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:4px 0 16px; }
-    .page-head h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:30px; }
-    .page-head p { margin:3px 0 0; color:var(--muted); }
+    .page-head { height:68px; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:4px 0 16px; }
+    .page-head>div { min-height:58px; display:flex; flex-direction:column; justify-content:flex-end; }
+    .page-head h2 { height:36px; margin:0; font-family:Georgia,"Times New Roman",serif; font-size:30px; line-height:36px; }
+    .page-head p { height:21px; margin:3px 0 0; color:var(--muted); line-height:21px; }
     .card { background:linear-gradient(145deg,rgba(28,28,28,.98),rgba(20,20,20,.98)); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); transition:transform .2s,border-color .2s,box-shadow .2s; }
     .card:hover { border-color:rgba(231,181,27,.28); }
     .hero { position:relative; overflow:hidden; min-height:220px; background:linear-gradient(115deg,#070707 0 68%,#c99a10 68%); color:white; margin-bottom:16px; border:1px solid rgba(231,181,27,.22); }
@@ -176,7 +177,7 @@
       <button class="tab" data-page="program">Program</button>
       <button class="tab" data-page="spillere">Spillere</button>
       <button class="tab" data-page="lag">Lag</button>
-      <button class="tab" data-page="runder">Runder og Matcher</button>
+      <button class="tab" data-page="runder">Scoring</button>
     </nav>
   </header>
   <main>
