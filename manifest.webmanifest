@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf7ed",
-  "theme_color": "#17130a",
+  "background_color": "#fffaf0",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "./Gemini_Generated_Image_aac5625615bc406a.jpeg",
