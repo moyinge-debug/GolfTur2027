@@ -134,15 +134,15 @@
     .day-plan h3 { margin:0 0 8px; font-family:Georgia,"Times New Roman",serif; }
     .timeline { position:relative; display:grid; gap:8px; padding-left:16px; }
     .timeline:before { content:""; position:absolute; left:5px; top:7px; bottom:7px; width:2px; background:var(--line); }
-    .timeline-event { position:relative; display:grid; grid-template-columns:64px minmax(0,1fr); gap:10px; align-items:start; padding:12px 14px; border:1px solid var(--line); border-radius:13px; background:#171717; transition:transform .18s,border-color .18s; }
+    .timeline-event { position:relative; display:grid; grid-template-columns:82px minmax(0,1fr); gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:13px; background:#171717; transition:transform .18s,border-color .18s; }
     .timeline-event:hover { transform:translateX(4px); border-color:rgba(231,181,27,.32); }
     .timeline-event:before { content:""; position:absolute; left:-16px; top:17px; width:10px; height:10px; border:2px solid var(--cream); border-radius:50%; background:var(--black); }
     .timeline-event.flight:before { background:var(--navy); }
     .timeline-event.meal:before { background:var(--gold); }
     .timeline-event.transport:before { background:#7a6a34; }
-    .timeline-time { color:var(--navy); font-weight:900; }
-    .timeline-event h4 { margin:0; font-size:15px; }
-    .timeline-event p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    .timeline-time { min-height:42px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(231,181,27,.55); border-radius:10px; background:var(--gold); color:#080808; font-size:15px; font-weight:950; letter-spacing:.02em; box-shadow:0 6px 16px rgba(231,181,27,.12); }
+    .timeline-event h4 { margin:0; color:#fffaf0; font-size:16px; }
+    .timeline-event p { margin:3px 0 0; color:#c3bda9; font-size:13px; }
     .muted { color:var(--muted); }
     @media(prefers-reduced-motion:reduce) {
       *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
@@ -159,7 +159,8 @@
       .hero h2 { font-size:29px; }
       .front-overview { grid-template-columns:1fr; gap:10px; }
       .round-grid,.team-roster-grid,.match-grid,.round-matches,.social-grid { grid-template-columns:1fr; }
-      .timeline-event { grid-template-columns:58px minmax(0,1fr); padding:11px; }
+      .timeline-event { grid-template-columns:72px minmax(0,1fr); gap:9px; padding:11px; align-items:center; }
+      .timeline-time { min-height:38px; font-size:14px; }
       .player-row { grid-template-columns:28px minmax(0,1fr) 62px 108px; padding:8px; }
       .card { padding:15px; }
       .scoreboard { gap:8px; }
